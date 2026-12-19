@@ -73,6 +73,25 @@ describe("eslint config", () => {
         expect(await ruleIdsOf(code, filePath)).toEqual([ruleId]);
     });
 
+    it.each([
+        ["two properties on one line", "export const a = { x: 1, y: 2 };\n", []],
+        ["three properties on one line", "export const a = { x: 1, y: 2, z: 3 };\n", ["@stylistic/list-style"]],
+        ["one property per line", "export const a = {\n    x: 1,\n    y: 2,\n    z: 3\n};\n", []],
+        ["single wrapped property", "export const a = {\n    x: 1\n};\n", []],
+        ["properties sharing a line inside wrapped braces", "export const a = {\n    x: 1, y: 2\n};\n", ["@stylistic/list-style"]],
+        ["wrap after first property", "export const a = { x: 1,\n    y: 2 };\n", ["@stylistic/list-style"]],
+        ["inconsistent brace wrap", "export const a = { x: 1\n};\n", ["@stylistic/list-style"]],
+        ["multiline value on the brace line", "export const a = { run: () => {\n    return 1;\n} };\n", []],
+        ["missing space inside braces", "export const a = {x: 1};\n", ["@stylistic/list-style"]],
+        ["empty object", "export const a = {};\n", []],
+        ["destructuring on one line", "const b = {};\nconst { x, y, z } = b;\n\nexport const c = [x, y, z];\n", []],
+        ["wrapped destructuring", "const b = {};\nconst {\n    x\n} = b;\n\nexport const c = x;\n", ["@stylistic/list-style"]],
+        ["wrapped named imports", "import {\n    tmpdir\n} from \"node:os\";\n\nexport const dir = tmpdir;\n", []],
+        ["wrapped call arguments and arrays", "export const a = [1,\n    2];\n\nconsole.log(1,\n    2);\n", []]
+    ])("lays out objects: %s", async (_, code, expected) => {
+        expect(await ruleIdsOf(code, "probe/objects-layout.js")).toEqual(expected);
+    });
+
     it("leaves module declaration order unchecked in vue", async () => {
         const code = vue({
             script: "    const b = 1;\n    const a = 2;",

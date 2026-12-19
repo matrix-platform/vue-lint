@@ -146,6 +146,7 @@ attribute 沒有語意先後,順序純看誰先打字,加個 prop 就整行重�
 - **`vue/valid-template-root` 在 Vue 3 是誤報**:Vue 3 接受空 `<template></template>`(編成 `return null`),規則卻沿用 Vue 2 的單根前提,逼 renderless 元件塞假節點進 DOM。規則無選項,只能整條關,代價是失去 `<template src>` 必須為空的檢查。
 - **升 `eslint-plugin-vue` 大版時第一個爆的是 `src/index.js`**:那裡從 `flat/essential` 撈名為 `vue/essential/rules` 的 entry,撈不到直接 throw,不會靜靜少掛一整組規則。
 - **`perfectionist/sort-named-exports` 與 `sort-named-imports` 必須成對。** 只開 import 那一條時,`export { … } from "./x.js"` 的清單完全沒人看 —— 消費端曾經出現一份 87 個名字的 re-export barrel,唯一的順序破口(`treeProps` 排在 `tooltipProps` 前)是人工掃出來的,lint 全程沉默。兩條的選項一字不差:自訂 ASCII 字母表、`ignoreCase: false`,所以大寫 `A–Z` 一律排在小寫之前。
+- **物件的換行由 `@stylistic/list-style` 管,而且只管物件。** 這條規則預設也會管陣列、呼叫參數、函式參數、import / export 清單,這裡用 `overrides` 把 `()`、`[]`、`<>`、`{}` 全部關掉,只對 `ObjectExpression` 和 `ObjectPattern` 個別打開。物件字面量最多 2 個屬性可以寫成一行,超過就要一個屬性一行;換行時所有屬性都要換行,不能有幾個擠在同一行;單行時大括號內要留空格(`{ x: 1 }`)。解構(`ObjectPattern`)一律寫成一行。`list-style` 不看屬性值裡有沒有換行,所以 `{ run: () => {` 這種把多行值接在大括號同一行的寫法可以通過。
 - **`perfectionist/sort-objects` 刻意**沒有**開。** 物件字面量的鍵序經常是有意義的:數字色階(`50` / `100` / … / `950`,字串排序會變成 `100, 200, …, 50, 950`)、示範碼物件(鍵序就是頁面上區塊出現的順序)、把引號鍵集中在前的分組。在消費端實測開這條規則會產生 7 個違規,**7 個全部都是不該排的**。要開就得配同樣數量、附理由的 `eslint-disable`,不划算。
 
 ## 開發

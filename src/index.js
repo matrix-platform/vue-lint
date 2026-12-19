@@ -43,23 +43,30 @@ const correctnessRules = {
 const layoutRules = {
     "@stylistic/comma-dangle": ["error", "never"],
     "@stylistic/indent": ["error", 4],
+    "@stylistic/list-style": ["error", {
+        overrides: {
+            "()": "off",
+            "<>": "off",
+            "[]": "off",
+            "{}": "off",
+            ObjectExpression: {
+                singleLine: {
+                    maxItems: 2
+                }
+            },
+            ObjectPattern: {
+                multiLine: {
+                    minItems: Number.MAX_SAFE_INTEGER
+                }
+            }
+        }
+    }],
     "@stylistic/max-len": ["error", {
         code: 180,
         ignoreRegExpLiterals: true,
         ignoreStrings: true,
         ignoreTemplateLiterals: true,
         ignoreUrls: true
-    }],
-    "@stylistic/object-curly-newline": ["error", {
-        ObjectExpression: {
-            consistent: true,
-            minProperties: 3,
-            multiline: true
-        },
-        ObjectPattern: "never"
-    }],
-    "@stylistic/object-property-newline": ["error", {
-        allowAllPropertiesOnSameLine: true
     }],
     "@stylistic/quotes": ["error", "double"],
     "@stylistic/semi": ["error", "always"]
